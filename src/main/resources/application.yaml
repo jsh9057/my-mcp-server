@@ -1,0 +1,76 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: my-mcp-server-stdio-datetime
+
+  main:
+    web-application-type: servlet
+    banner-mode: off           # 배너 출력 비활성화
+
+  # DB 설정
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://${DB_URL:localhost:5432/postgres}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+  # 파일 업로드
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 15MB
+
+  # 정적 리소스 캐시 사용 안함 설정
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          no-cache: true
+          no-store: true
+          must-revalidate: true
+
+  # OPEN AI 설정
+  ai:
+    mcp:
+      server:
+        name: my-mcp-server-stdio-datetime
+        version: "0.0.1"
+#        tool:
+#          scan:
+#            # 툴들이 위치한 정확한 패키지 경로
+#            packages: [ "org.sparta.mymcpserver.tool" ]
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      options:
+        model: gpt-4o-mini
+
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+
+logging:
+  level:
+    level:
+      root: INFO
+      org.springframework.ai.mcp: DEBUG
+      org.sparta.mymcpserver: DEBUG
+
+# 파일 업로드 설정
+file:
+  upload:
+    url: ${FILE_URL:/upload}
+    path: ${FILE_PATH}
+
+SLACK_TOKEN: ${SLACK_TOKEN}
+
+
+
+
+
+
+
+
+
